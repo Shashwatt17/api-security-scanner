@@ -5,10 +5,6 @@ import java.util.Base64;
 import com.apisecurity.http.HttpResponseData;
 import com.apisecurity.report.Finding;
 
-/**
- * Performs passive JWT validation checks.
- * OWASP API2: Broken Authentication.
- */
 public class JwtValidationCheck implements SecurityCheck {
 
     private final String jwt;
@@ -23,17 +19,32 @@ public class JwtValidationCheck implements SecurityCheck {
     }
 
     @Override
+    public String getOwaspCategory() {
+        return "OWASP API2: Broken Authentication";
+    }
+
+    @Override
     public Finding run(HttpResponseData response) {
 
         if (jwt == null || jwt.isBlank()) {
-            return new Finding(getName(), false, "INFO");
+            return new Finding(
+                    getName(),
+                    false,
+                    "INFO",
+                    getOwaspCategory()
+            );
         }
 
         try {
             String[] parts = jwt.split("\\.");
 
             if (parts.length != 3) {
-                return new Finding(getName(), true, "HIGH");
+                return new Finding(
+                        getName(),
+                        true,
+                        "HIGH",
+                        getOwaspCategory()
+                );
             }
 
             String headerJson =
@@ -43,17 +54,14 @@ public class JwtValidationCheck implements SecurityCheck {
 
             boolean vulnerable = false;
 
-            // alg=none check
             if (headerJson.contains("\"alg\":\"none\"")) {
                 vulnerable = true;
             }
 
-            // Missing exp claim
             if (!payloadJson.contains("\"exp\"")) {
                 vulnerable = true;
             }
 
-            // Missing subject
             if (!payloadJson.contains("\"sub\"")) {
                 vulnerable = true;
             }
@@ -61,11 +69,17 @@ public class JwtValidationCheck implements SecurityCheck {
             return new Finding(
                     getName(),
                     vulnerable,
-                    vulnerable ? "HIGH" : "LOW"
+                    vulnerable ? "HIGH" : "LOW",
+                    getOwaspCategory()
             );
 
         } catch (Exception e) {
-            return new Finding(getName(), true, "HIGH");
+            return new Finding(
+                    getName(),
+                    true,
+                    "HIGH",
+                    getOwaspCategory()
+            );
         }
     }
 }

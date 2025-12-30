@@ -1,0 +1,6 @@
+com.apisecurity.checks.MissingAuthCheck
+com.apisecurity.checks.InsecureHeadersCheck
+com.apisecurity.checks.CorsMisconfigurationCheck
+com.apisecurity.checks.HstsCheck
+com.apisecurity.checks.JwtValidationCheck
+com.apisecurity.checks.RateLimitCheck
