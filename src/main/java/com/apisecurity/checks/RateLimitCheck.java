@@ -7,10 +7,6 @@ import com.apisecurity.http.HttpClientService;
 import com.apisecurity.http.HttpResponseData;
 import com.apisecurity.report.Finding;
 
-/**
- * Detects missing or weak rate limiting.
- * OWASP API4: Lack of Resources & Rate Limiting.
- */
 public class RateLimitCheck implements SecurityCheck {
 
     private final HttpClientService httpClient;
@@ -24,6 +20,11 @@ public class RateLimitCheck implements SecurityCheck {
     @Override
     public String getName() {
         return "Rate Limit Test";
+    }
+
+    @Override
+    public String getOwaspCategory() {
+        return "OWASP API4: Unrestricted Resource Consumption";
     }
 
     @Override
@@ -46,11 +47,17 @@ public class RateLimitCheck implements SecurityCheck {
             return new Finding(
                     getName(),
                     vulnerable,
-                    vulnerable ? "HIGH" : "LOW"
+                    vulnerable ? "HIGH" : "LOW",
+                    getOwaspCategory()
             );
 
         } catch (Exception e) {
-            return new Finding(getName(), false, "INFO");
+            return new Finding(
+                    getName(),
+                    false,
+                    "INFO",
+                    getOwaspCategory()
+            );
         }
     }
 }

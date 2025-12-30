@@ -6,10 +6,6 @@ import java.util.Map;
 import com.apisecurity.http.HttpResponseData;
 import com.apisecurity.report.Finding;
 
-/**
- * Detects missing HTTP security headers.
- * OWASP API7: Security Misconfiguration.
- */
 public class InsecureHeadersCheck implements SecurityCheck {
 
     private static final List<String> REQUIRED_HEADERS = List.of(
@@ -20,7 +16,12 @@ public class InsecureHeadersCheck implements SecurityCheck {
 
     @Override
     public String getName() {
-        return "Insecure Headers";
+        return "Insecure HTTP Headers";
+    }
+
+    @Override
+    public String getOwaspCategory() {
+        return "OWASP API7: Security Misconfiguration";
     }
 
     @Override
@@ -42,7 +43,8 @@ public class InsecureHeadersCheck implements SecurityCheck {
         return new Finding(
                 getName(),
                 vulnerable,
-                "MEDIUM"
+                "MEDIUM",
+                getOwaspCategory()
         );
     }
 }

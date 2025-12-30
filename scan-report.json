@@ -1,31 +1,10 @@
 {
+  "schemaVersion": "1.0",
+  "scannerVersion": "1.0.0",
   "target": "https://httpbin.org/get",
-  "timestamp": "2025-12-31T01:09:52.808337800",
+  "timestamp": "2025-12-31T03:24:25.259598800",
+  "riskScore": 0,
+  "riskLevel": "LOW",
   "findings": [
-    {
-      "check": "Missing Authentication",
-      "vulnerable": true,
-      "severity": "HIGH"
-    },
-    {
-      "check": "Insecure Headers",
-      "vulnerable": true,
-      "severity": "MEDIUM"
-    },
-    {
-      "check": "CORS Misconfiguration",
-      "vulnerable": true,
-      "severity": "HIGH"
-    },
-    {
-      "check": "JWT Validation",
-      "vulnerable": false,
-      "severity": "INFO"
-    },
-    {
-      "check": "Rate Limit Test",
-      "vulnerable": true,
-      "severity": "HIGH"
-    }
   ]
 }

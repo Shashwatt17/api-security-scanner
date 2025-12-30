@@ -1,6 +1,11 @@
 package com.apisecurity;
 
 import com.apisecurity.core.ApiScanner;
+import com.apisecurity.report.HtmlReportGenerator;
+import com.apisecurity.report.ScanReport;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class App {
 
@@ -23,6 +28,12 @@ public class App {
             }
         }
 
-        new ApiScanner(jwt, rateTest).scan(url);
+        ApiScanner scanner = new ApiScanner(jwt, rateTest);
+        ScanReport report = scanner.scan(url);
+
+        // Save HTML report
+        String html = HtmlReportGenerator.generate(report);
+        Files.writeString(Path.of("scan-report.html"), html);
+        System.out.println("HTML report saved to scan-report.html");
     }
 }
