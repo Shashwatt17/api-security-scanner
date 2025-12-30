@@ -1,0 +1,42 @@
+name: API Security Scan
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'oracle'
+          java-version: '25'
+
+      - name: Build project
+        run: mvn clean compile
+
+      - name: Run API Security Scanner
+        run: |
+          java -cp target/classes com.apisecurity.App https://httpbin.org/get --rate-test
+
+      - name: Fail build on HIGH severity
+        run: |
+          if grep -q '"severity": "HIGH"' scan-report.json; then
+            echo "HIGH severity vulnerability found"
+            exit 1
+          fi
+
+      - name: Upload scan report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-security-report
+          path: scan-report.json
